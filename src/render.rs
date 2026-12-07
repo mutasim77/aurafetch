@@ -156,6 +156,7 @@ fn paint_art(line: &str, t: Theme, style: &str, index: usize, total: usize, colo
 }
 
 fn portrait(
+    reading: &Reading,
     data: &[(&'static str, &'static str, String)],
     c: &Config,
     art: &Art,
@@ -165,24 +166,43 @@ fn portrait(
 ) -> String {
     let panel_width = (width - art.width - 2).min(56);
     let label_width = 10;
-    let value_width = panel_width - label_width - 5;
-    let body_rows = data.len().max(art.lines.len().saturating_sub(2));
-    let title = " AURAFETCH ";
-    let top = if c.borders {
-        format!(
-            "╭──{title}{}╮",
-            "─".repeat(panel_width - 4 - UnicodeWidthStr::width(title))
-        )
+    let value_width = panel_width - label_width - 2;
+    let priority = [
+        "OS", "Device", "CPU", "Memory", "Storage", "Battery", "Uptime", "Shell", "Terminal",
+        "Packages", "Kernel", "Arch", "GPU", "Display",
+    ];
+    let picked = priority
+        .iter()
+        .filter_map(|name| data.iter().find(|(_, label, _)| label == name))
+        .take(10)
+        .collect::<Vec<_>>();
+    let total_rows = art.lines.len().max(14).max(picked.len() + 4);
+    let identity = format!(
+        "{}@{}",
+        reading.user.as_deref().unwrap_or("you"),
+        reading.host.as_deref().unwrap_or("mac")
+    );
+    let around = [reading.location.as_deref(), reading.weather.as_deref()]
+        .into_iter()
+        .flatten()
+        .collect::<Vec<_>>()
+        .join("  ·  ");
+    let around = if around.is_empty() {
+        if c.online {
+            "location unavailable".into()
+        } else {
+            "offline view".into()
+        }
     } else {
-        pad("AURAFETCH", panel_width)
+        around
     };
-    let bottom = if c.borders {
-        format!("╰{}╯", "─".repeat(panel_width - 2))
-    } else {
-        " ".repeat(panel_width)
-    };
+    let safe = |s: &str| s.chars().filter(|ch| !ch.is_control()).collect::<String>();
+    let identity = truncate(&safe(&identity), panel_width);
+    let around = truncate(&safe(&around), panel_width);
+    let top = "─".repeat(panel_width);
+    let bottom = format!("{} ✦", "─".repeat(panel_width.saturating_sub(2)));
     let mut out = String::new();
-    for index in 0..body_rows + 2 {
+    for index in 0..total_rows {
         let art_line = art.lines.get(index).map(String::as_str).unwrap_or("");
         let left = paint_art(
             &pad(art_line, art.width),
@@ -193,12 +213,24 @@ fn portrait(
             color,
         );
         let right = if index == 0 {
-            muted(&top, t, color)
-        } else if index == body_rows + 1 {
-            muted(&bottom, t, color)
+            accent(&pad(&identity, panel_width), t, color)
+        } else if index == 1 {
+            secondary(&pad(&around, panel_width), t, color)
+        } else if index == 2 {
+            if c.borders {
+                muted(&top, t, color)
+            } else {
+                " ".repeat(panel_width)
+            }
+        } else if index == total_rows - 1 {
+            if c.borders {
+                muted(&bottom, t, color)
+            } else {
+                " ".repeat(panel_width)
+            }
         } else {
-            let (key, value) = data
-                .get(index - 1)
+            let (key, value) = picked
+                .get(index - 3)
                 .map(|(icon, label, value)| {
                     let key = if c.icons {
                         format!("{icon} {label}")
@@ -210,15 +242,7 @@ fn portrait(
                 .unwrap_or((String::new(), ""));
             let key = accent(&pad(&key, label_width), t, color);
             let value = secondary(&pad(&truncate(value, value_width), value_width), t, color);
-            if c.borders {
-                format!(
-                    "{} {key} {value} {}",
-                    muted("│", t, color),
-                    muted("│", t, color)
-                )
-            } else {
-                format!(" {key} {value}  ")
-            }
+            format!("{key}  {value}")
         };
         out.push_str(&format!("{left}  {right}\n"));
     }
@@ -235,7 +259,7 @@ pub fn render(r: &Reading, c: &Config, art: &Art, width: usize, color: bool) -> 
         && c.art_position == "left"
         && max >= art.width + 44
     {
-        return portrait(&data, c, art, max, t, color);
+        return portrait(r, &data, c, art, max, t, color);
     }
     let mode = if max < 48 {
         "compact"
@@ -534,13 +558,15 @@ mod tests {
     }
     #[test]
     fn portrait_matches_art_height_and_stays_in_bounds() {
-        let art = Art::builtin("bejkon").unwrap();
+        let art = Art::builtin("mut").unwrap();
         let reading = crate::preview::sample();
         let config = Config::default();
         for width in [80, 120] {
             let output = render(&reading, &config, &art, width, false);
             assert_eq!(output.lines().count(), art.lines.len());
-            assert!(output.contains("╭── AURAFETCH "));
+            assert!(output.contains("sample@studio-mac"));
+            assert!(output.contains("Kyoto, Japan"));
+            assert!(!output.contains('│'));
             assert!(output.contains("Packages"));
             assert!(
                 output

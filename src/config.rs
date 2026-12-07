@@ -43,6 +43,7 @@ pub struct Config {
     pub art_position: String,
     pub art_color: String,
     pub details: bool,
+    pub online: bool,
 }
 
 impl Default for Config {
@@ -61,11 +62,12 @@ impl Default for Config {
             secondary: None,
             muted: None,
             logo_lines: None,
-            art: "bejkon".into(),
+            art: "mut".into(),
             art_file: None,
             art_position: "left".into(),
             art_color: "secondary".into(),
             details: false,
+            online: true,
         }
     }
 }

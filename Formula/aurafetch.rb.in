@@ -30,6 +30,7 @@ class Aurafetch < Formula
     assert_match "macOS", shell_output("#{bin}/aurafetch --preview --minimal")
     assert_match "orbit", shell_output("#{bin}/aurafetch --list-art")
     assert_match "mu", shell_output("#{bin}/aurafetch --list-art")
+    assert_match "mut", shell_output("#{bin}/aurafetch --list-art")
     assert_match "syrup", shell_output("#{bin}/aurafetch --preview --art pancakes")
   end
 end

@@ -4,7 +4,7 @@
 
 # AuraFetch
 
-A cute system info CLI for macOS. It shows your Mac's details beside terminal art, with colors, layouts, and a live view. Built in Rust and offline by default.
+A cute system info CLI for macOS. It shows your Mac's details beside terminal art, with colors, layouts, and a live view. Built in Rust, with a little local weather on top.
 
 ## Install with Homebrew
 
@@ -21,10 +21,10 @@ Already tapped the old repo? Point it here with `brew tap --custom-remote mutasi
 
 ## Take a look
 
-The new default pairs a framed Mac overview with the Bejkon portrait. The frame and art have matching height. It adapts when your terminal gets narrow.
+The default pairs the **Mut** anime portrait with a clean, two-line frame. Your name, Mac, approximate location, and weather sit above the system details. It adapts when your terminal gets narrow.
 
 <p align="center">
-  <img src="docs/assets/portrait-terminal.png" alt="AuraFetch portrait layout with framed Mac system information" width="900">
+  <img src="docs/assets/portrait-terminal.png" alt="AuraFetch Mut portrait with Mac details, location, and weather" width="900">
 </p>
 
 | Signature | Taco | Pizza | Comet |
@@ -37,6 +37,7 @@ These shots use `--preview` sample data, so they do not show anyone's real Mac d
 
 ```sh
 aurafetch --list-art                # Browse 16 art choices
+aurafetch --art mut                 # The default anime portrait
 aurafetch --art cat --theme nord
 aurafetch --art taco --layout classic
 aurafetch --art pizza --layout modern
@@ -44,16 +45,17 @@ aurafetch --art-file ~/my-art.txt   # Your own UTF-8 drawing
 aurafetch --layout dashboard        # CPU, RAM, and disk meters
 aurafetch --watch                   # Live view, press q to quit
 aurafetch --details                 # GPU and display details
+aurafetch --offline                 # Skip location and weather requests
 aurafetch --json                    # For scripts
 aurafetch --wizard                  # Save your favorite setup
 ```
 
 The default theme is soft green and cream. There are seven layouts and seven color themes. Use `aurafetch --list-themes` or `aurafetch --help` to explore. `--no-color` and `NO_COLOR=1` work too.
 
-Your settings live at `~/Library/Application Support/aurafetch/config.toml`. CLI flags override them. The default command stays offline; `--details` runs a slower Mac hardware probe.
+Your settings live at `~/Library/Application Support/aurafetch/config.toml`. CLI flags override them. Location is estimated from your public IP through [ipwho.is](https://ipwho.is/). Weather comes from [Open-Meteo](https://open-meteo.com/en/docs). These HTTPS lookups use a short timeout and a 15-minute local cache. Nothing is sent when you use `--offline` or `online = false` in your config. `--preview` uses sample data, and `--details` runs a slower Mac hardware probe.
 
 ## Credits
 
-The default Bejkon art comes from [Chick2D's neofetch themes](https://github.com/Chick2D/neofetch-themes/tree/main/normal/bejkon2) under [MIT](assets/bejkon2-LICENSE.txt), copyright 2023 Senpai Legend. The smaller food art was inspired by [Taco](https://git.io/taco), [Pizza](https://git.io/pizzzza), and [Pancakes](https://git.io/pancakes) and redrawn for AuraFetch. The code and other built-in art are [MIT licensed](LICENSE).
+The Mut portrait adapts the anime drawing from [Chick2D's neofetch themes](https://github.com/Chick2D/neofetch-themes/tree/main/normal/bejkon2) under [MIT](assets/mut-LICENSE.txt), copyright 2023 Senpai Legend. Weather data is provided by [Open-Meteo](https://open-meteo.com/) under [CC BY 4.0](https://open-meteo.com/en/terms). The smaller food art was inspired by [Taco](https://git.io/taco), [Pizza](https://git.io/pizzzza), and [Pancakes](https://git.io/pancakes) and redrawn for AuraFetch. The code and other built-in art are [MIT licensed](LICENSE).
 
 Want to contribute? See [CONTRIBUTING.md](CONTRIBUTING.md). For how it works, see the [architecture notes](docs/architecture.md).

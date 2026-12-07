@@ -2,8 +2,8 @@ use std::{fs, path::Path};
 use unicode_width::UnicodeWidthStr;
 
 pub const NAMES: &[&str] = &[
-    "bejkon", "aura", "mu", "taco", "pizza", "pancakes", "cat", "boba", "mushroom", "orbit",
-    "comet", "mountain", "circuit", "wave", "skyline", "none",
+    "mut", "aura", "mu", "taco", "pizza", "pancakes", "cat", "boba", "mushroom", "orbit", "comet",
+    "mountain", "circuit", "wave", "skyline", "none",
 ];
 
 #[derive(Clone, Debug)]
@@ -34,9 +34,9 @@ impl Art {
         Ok(Self { lines, width })
     }
     pub fn builtin(name: &str) -> Result<Self, String> {
-        if name == "bejkon" {
+        if name == "mut" || name == "bejkon" {
             return Self::from_lines(
-                include_str!("../assets/bejkon2.txt")
+                include_str!("../assets/mut.txt")
                     .lines()
                     .map(str::to_owned)
                     .collect(),

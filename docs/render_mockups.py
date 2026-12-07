@@ -24,7 +24,7 @@ FONT = ImageFont.truetype(FONT_PATH, 23)
 SMALL = ImageFont.truetype(FONT_PATH, 19)
 BRAILLE = ImageFont.truetype("/System/Library/Fonts/Apple Braille.ttf", 20)
 SCENES = [
-    ("portrait-terminal.png", "Portrait / matcha", ["--preview", "--layout", "portrait", "--art", "bejkon", "--theme", "matcha", "--art-color", "secondary"], "#87DD93"),
+    ("portrait-terminal.png", "Portrait / matcha", ["--preview", "--layout", "portrait", "--art", "mut", "--theme", "matcha", "--art-color", "secondary"], "#87DD93"),
     ("aura-terminal.png", "Aura / signature", ["--preview", "--layout", "aura", "--art", "aura", "--theme", "aura"], "#FFB13A"),
     ("taco-terminal.png", "Taco / classic", ["--preview", "--layout", "classic", "--art", "taco", "--theme", "gruvbox"], "#E9B44C"),
     ("pizza-terminal.png", "Pizza / modern", ["--preview", "--layout", "modern", "--art", "pizza", "--theme", "aura"], "#FFB13A"),

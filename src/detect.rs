@@ -4,6 +4,9 @@ use sysinfo::{Disks, System};
 
 #[derive(Clone, Debug, Serialize)]
 pub struct Reading {
+    pub user: Option<String>,
+    pub location: Option<String>,
+    pub weather: Option<String>,
     pub os: Option<String>,
     pub host: Option<String>,
     pub kernel: Option<String>,
@@ -96,7 +99,7 @@ fn homebrew_packages() -> Option<String> {
     None
 }
 
-pub fn collect(details: bool) -> Reading {
+pub fn collect(details: bool, online: bool) -> Reading {
     let mut sys = System::new();
     sys.refresh_cpu_all();
     sys.refresh_memory();
@@ -113,7 +116,15 @@ pub fn collect(details: bool) -> Reading {
     } else {
         (None, None)
     };
+    let (location, weather) = if online {
+        crate::online::read().unwrap_or_default()
+    } else {
+        (None, None)
+    };
     Reading {
+        user: env_first(&["USER", "LOGNAME"]),
+        location,
+        weather,
         os: System::long_os_version().or_else(System::name),
         host: System::host_name(),
         kernel: System::kernel_version(),

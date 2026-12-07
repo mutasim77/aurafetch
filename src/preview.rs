@@ -1,6 +1,9 @@
 use crate::detect::Reading;
 pub fn sample() -> Reading {
     Reading {
+        user: Some("sample".into()),
+        location: Some("Kyoto, Japan".into()),
+        weather: Some("18°C · Partly cloudy".into()),
         os: Some("macOS 26".into()),
         host: Some("studio-mac".into()),
         kernel: Some("25.6.0".into()),

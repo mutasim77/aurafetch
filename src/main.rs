@@ -4,6 +4,7 @@ mod config;
 #[cfg(not(target_os = "macos"))]
 compile_error!("AuraFetch supports macOS only");
 mod detect;
+mod online;
 mod preview;
 mod render;
 mod theme;
@@ -85,6 +86,8 @@ struct Cli {
     list_art: bool,
     #[arg(long)]
     details: bool,
+    #[arg(long, help = "Skip IP location and weather requests")]
+    offline: bool,
     #[arg(long, value_enum)]
     completions: Option<Shell>,
 }
@@ -170,6 +173,9 @@ fn run() -> Result<(), String> {
     if cli.details {
         cfg.details = true;
     }
+    if cli.offline {
+        cfg.online = false;
+    }
     cfg.validate()?;
     let art = if let Some(path) = &cfg.art_file {
         art::Art::file(path)?
@@ -191,7 +197,7 @@ fn run() -> Result<(), String> {
     let reading = if cli.preview {
         preview::sample()
     } else {
-        detect::collect(cfg.details)
+        detect::collect(cfg.details, cfg.online)
     };
     if cli.json {
         println!(
@@ -278,12 +284,12 @@ fn watch(cfg: config::Config, art: art::Art, color: bool) -> Result<(), String> 
     execute!(io::stdout(), terminal::EnterAlternateScreen, cursor::Hide)
         .map_err(|e| e.to_string())?;
     let mut paused = false;
-    let mut snapshot = detect::collect(cfg.details);
+    let mut snapshot = detect::collect(cfg.details, cfg.online);
     let mut cpu_history = std::collections::VecDeque::new();
     let mut memory_history = std::collections::VecDeque::new();
     loop {
         if !paused {
-            snapshot = detect::collect(cfg.details);
+            snapshot = detect::collect(cfg.details, cfg.online);
             push_sample(&mut cpu_history, snapshot.cpu_usage_percent.unwrap_or(0.0));
             let memory_percent = if snapshot.memory_total == 0 {
                 0.0
@@ -321,7 +327,7 @@ fn watch(cfg: config::Config, art: art::Art, color: bool) -> Result<(), String> 
                     KeyCode::Char('q') | KeyCode::Esc => break,
                     KeyCode::Char(' ') => paused = !paused,
                     KeyCode::Char('r') => {
-                        snapshot = detect::collect(cfg.details);
+                        snapshot = detect::collect(cfg.details, cfg.online);
                     }
                     _ => {}
                 },
