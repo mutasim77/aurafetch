@@ -1,21 +1,21 @@
 class Aurafetch < Formula
   desc "Customizable macOS system information CLI"
   homepage "https://github.com/mutasim77/aurafetch"
-  url "https://github.com/mutasim77/aurafetch/releases/download/v0.2.0/aurafetch-v0.2.0-source.tar.gz"
-  sha256 "0f2c4881a135f439c5c37704309531e159d920e4b759ef9ec422e63dc1b32667"
+  url "https://github.com/mutasim77/aurafetch/releases/download/v0.3.0/aurafetch-v0.3.0-source.tar.gz"
+  sha256 "349df6793705fef1a071ac7c4cd35121606e4e4f8848f41d965995b187356fb4"
   license "MIT"
 
   depends_on :macos
 
   resource "aurafetch-binary" do
     on_arm do
-      url "https://github.com/mutasim77/aurafetch/releases/download/v0.2.0/aurafetch-v0.2.0-aarch64-apple-darwin.zip"
-      sha256 "f5255b78bd70399224270127626ed915dd0259408aaea969d69f471587dd071e"
+      url "https://github.com/mutasim77/aurafetch/releases/download/v0.3.0/aurafetch-v0.3.0-aarch64-apple-darwin.zip"
+      sha256 "95f7ebab5946ce44d2f9bd53c2038ec413ce55e004339bdc780b9fd4ec293759"
     end
 
     on_intel do
-      url "https://github.com/mutasim77/aurafetch/releases/download/v0.2.0/aurafetch-v0.2.0-x86_64-apple-darwin.zip"
-      sha256 "c589f007e4d781167ee3b4249e465ea12c4eed5ee2218e0dbd3b8be83ba1fd47"
+      url "https://github.com/mutasim77/aurafetch/releases/download/v0.3.0/aurafetch-v0.3.0-x86_64-apple-darwin.zip"
+      sha256 "8309c58f4d1155a5e7dfadb1c96f46cbddb85277eb652ef7233c6487782e8fc1"
     end
   end
 
