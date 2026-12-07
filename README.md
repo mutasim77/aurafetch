@@ -17,7 +17,7 @@
 
 AuraFetch gathers Mac system information and presents it in a terminal card. It is written in Rust, works without Nerd Fonts, makes no network requests when you run it, and returns plain text when redirected. The default Aura palette is **amber and cyan**.
 
-> **Release status:** The project runs locally. There is no public release, crates.io package, or Homebrew formula yet. The release and formula files are prepared for publication after a repository and version tag are created.
+> **Release status:** The project runs locally. The repository exists, but there is no public release, crates.io package, or Homebrew formula yet. The release and formula files are prepared for publication after a repository and version tag are created.
 
 ## See it
 
@@ -183,7 +183,7 @@ Place the generated file in your shell's completion directory. The prepared Home
 
 ## Homebrew release plan
 
-The exact `aurafetch` formula and cask tokens were unlisted in Homebrew when [checked on 7 December 2026](docs/name-check.md). The crate token was also unlisted. Several unrelated GitHub repositories use AuraFetch, while the intended `mutasim77/aurafetch` and `mutasim77/homebrew-aurafetch` paths were unoccupied. Availability can change.
+The exact `aurafetch` formula and cask tokens were unlisted in Homebrew when [checked on 7 December 2026](docs/name-check.md). The crate token was also unlisted. Several unrelated GitHub repositories use AuraFetch, while `mutasim77/aurafetch` is now the project repository and `mutasim77/homebrew-aurafetch` remains unoccupied. Availability can change.
 
 The [Homebrew formula template](Formula/aurafetch.rb.in) builds from a checksum-pinned source release and tests CLI behavior. The [release workflow](.github/workflows/release.yml) is configured to publish Mac binaries and a source tarball when a version tag is pushed. After the public release exists:
 
