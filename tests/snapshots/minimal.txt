@@ -1,0 +1,18 @@
+◈ OS  macOS 26
+⌘ Host  studio-mac
+◇ Kernel  25.6.0
+▣ Arch  aarch64
+▤ Device  MacBook Pro (sample)
+▥ CPU  Apple M4 Pro (sample)
+▧ GPU  Apple M4 Pro GPU
+▦ Memory  8.0 GiB / 16.0 GiB
+◫ Swap  0 B / 4.0 GiB
+▰ Storage  256.0 GiB / 512.0 GiB
+◉ Battery  83%
+◷ Uptime  1d 3h 42m
+❯ Shell  zsh
+▣ Terminal  iTerm2
+▣ Display  Color LCD 3024 × 1964 @ 120 Hz
+◈ Desktop  Aqua
+◇ WM  WindowServer
+▤ Packages  312 Homebrew formulae

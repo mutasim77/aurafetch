@@ -1,0 +1,21 @@
+#!/usr/bin/env python3
+"""Exercise the installed release binary without changing user configuration."""
+import json
+from pathlib import Path
+import subprocess
+
+root = Path(__file__).resolve().parents[1]
+binary = root / "target" / "release" / "aurafetch"
+
+def run(*args):
+    return subprocess.check_output([str(binary), *args], text=True, cwd=root)
+
+assert "macOS" in run("--preview", "--art", "comet", "--no-color")
+assert "o  o" in run("--preview", "--art", "comet", "--no-color")
+assert "A U R A F E T C H" in run("--preview", "--art-file", "examples/art.txt", "--no-color")
+assert "comet" in run("--list-art")
+assert "#compdef aurafetch" in run("--completions", "zsh")
+reading = json.loads(run("--json"))
+assert reading["os"] and "macOS" in reading["os"]
+assert reading["memory_total"] > 0
+print("Smoke checks passed: preview, custom art, gallery, completions, macOS JSON")

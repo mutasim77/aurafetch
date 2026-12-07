@@ -1,0 +1,28 @@
+class Aurafetch < Formula
+  desc "Customizable macOS system information CLI"
+  homepage "https://github.com/@REPO@"
+  url "https://github.com/@REPO@/releases/download/v@VERSION@/aurafetch-v@VERSION@-source.tar.gz"
+  sha256 "@SHA256@"
+  license "MIT"
+
+  depends_on "rust" => :build
+  depends_on :macos
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
+  def install
+    system "cargo", "install", *std_cargo_args
+    bash_completion.install Utils.safe_popen_read(bin/"aurafetch", "--completions", "bash") => "aurafetch"
+    zsh_completion.install Utils.safe_popen_read(bin/"aurafetch", "--completions", "zsh") => "_aurafetch"
+    fish_completion.install Utils.safe_popen_read(bin/"aurafetch", "--completions", "fish") => "aurafetch.fish"
+  end
+
+  test do
+    assert_match "macOS", shell_output("#{bin}/aurafetch --preview --minimal")
+    assert_match "orbit", shell_output("#{bin}/aurafetch --list-art")
+  end
+end
