@@ -1,0 +1,32 @@
+name: Homebrew
+on:
+  push:
+    paths:
+      - Formula/**
+      - .github/workflows/homebrew.yml
+  pull_request:
+    paths:
+      - Formula/**
+      - .github/workflows/homebrew.yml
+
+jobs:
+  install-and-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tap this checkout
+        run: brew tap mutasim77/aurafetch "$GITHUB_WORKSPACE"
+      - name: Trust this formula on Homebrew 7+
+        run: |
+          if brew help trust >/dev/null 2>&1; then
+            brew trust --formula mutasim77/aurafetch/aurafetch
+          fi
+      - run: brew audit --formula --strict mutasim77/aurafetch/aurafetch
+      - name: Install formula
+        run: brew install mutasim77/aurafetch/aurafetch
+      - run: brew test mutasim77/aurafetch/aurafetch
+      - run: aurafetch --version

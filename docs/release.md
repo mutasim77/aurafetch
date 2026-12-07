@@ -1,6 +1,6 @@
 # Publishing AuraFetch
 
-The public repository is `mutasim77/aurafetch`; the Homebrew tap is `mutasim77/homebrew-aurafetch`. Each version gets a GitHub release and a formula update pinned to its source archive and Mac binary ZIPs.
+The public repository `mutasim77/aurafetch` contains the Rust code, Homebrew formula, and their CI workflows. Each version gets a GitHub release and a formula update pinned to its source archive and Mac binary ZIPs.
 
 ## Before a release
 
@@ -18,8 +18,8 @@ The public repository is `mutasim77/aurafetch`; the Homebrew tap is `mutasim77/h
 
 1. Run `make brew-formula REPO=mutasim77/aurafetch VERSION=X.Y.Z`. This downloads the source tarball and both Mac ZIPs, then writes their exact SHA-256 values into `Formula/aurafetch.rb`.
 2. Run `make brew-style` and inspect the generated formula. Its test exercises preview output and the art gallery.
-3. Copy `Formula/aurafetch.rb` into the public `mutasim77/homebrew-aurafetch` tap, then commit and push the tap.
-4. Run `make brew-tap` and `make brew-audit` locally; the tap CI installs and tests on Apple Silicon and Intel Macs. For a local install, use `make brew-trust`, `make brew-install`, and `make brew-test`.
+3. Commit and push `Formula/aurafetch.rb` in this repository. The [Homebrew workflow](../.github/workflows/homebrew.yml) audits, installs, and tests on Apple Silicon and Intel Macs.
+4. Run `make brew-tap` and `make brew-audit` locally. For a local install, use `make brew-trust`, `make brew-install`, and `make brew-test`.
 5. Update the README release links and run the published binary on both architectures where available.
 
 A Homebrew Core proposal is a separate reviewed submission; see [Homebrew's criteria](https://docs.brew.sh/Acceptable-Formulae). This project has not made that submission.

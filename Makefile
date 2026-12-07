@@ -5,6 +5,7 @@ PYTHON ?= python3
 VERSION := $(shell sed -n 's/^version = "\([^"]*\)"/\1/p' Cargo.toml | head -1)
 REPO ?= mutasim77/aurafetch
 TAP ?= mutasim77/aurafetch
+TAP_URL ?= https://github.com/$(REPO)
 
 .PHONY: help run preview watch details json themes art init wizard fmt lint test check build install uninstall screenshots brew-formula brew-style brew-audit release-check smoke brew-tap brew-trust brew-install brew-test clean
 
@@ -76,8 +77,8 @@ brew-style: ## Check local formula style and Ruby syntax after generation
 	brew style Formula/aurafetch.rb
 	ruby -c Formula/aurafetch.rb
 
-brew-tap: ## Add the published Homebrew tap
-	brew tap $(TAP)
+brew-tap: ## Tap this project repo, updating an older tap remote if needed
+	brew tap --custom-remote $(TAP) $(TAP_URL)
 
 brew-trust: ## Trust only the AuraFetch formula on Homebrew 7+
 	brew trust --formula $(TAP)/aurafetch

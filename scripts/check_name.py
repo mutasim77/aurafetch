@@ -14,7 +14,6 @@ TOKENS = {
 }
 REPOSITORIES = {
     "project repository": "https://api.github.com/repos/mutasim77/aurafetch",
-    "Homebrew tap repository": "https://api.github.com/repos/mutasim77/homebrew-aurafetch",
 }
 
 def status(url):

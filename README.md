@@ -17,7 +17,7 @@
 
 AuraFetch gathers Mac system information and presents it in a terminal card. It is written in Rust, works without Nerd Fonts, makes no network requests when you run it, and returns plain text when redirected. The default Aura palette is **amber and cyan**.
 
-> **Release status:** v0.2.0 is available on GitHub and from the [AuraFetch Homebrew tap](https://github.com/mutasim77/homebrew-aurafetch).
+> **Release status:** v0.2.0 is available on GitHub and through the Homebrew formula in [this repository](Formula/aurafetch.rb).
 
 ## See it
 
@@ -201,10 +201,10 @@ Place the generated file in your shell's completion directory. The prepared Home
 
 ## Install with Homebrew
 
-The [AuraFetch tap](https://github.com/mutasim77/homebrew-aurafetch) installs the matching Apple Silicon or Intel release binary. The formula pins both ZIP checksums and the source archive checksum:
+The [Homebrew formula](Formula/aurafetch.rb) lives in this repository beside the Rust code. It installs the matching Apple Silicon or Intel release binary and pins both ZIP checksums and the source archive checksum. Give `brew tap` this repository's URL explicitly:
 
 ```sh
-brew tap mutasim77/aurafetch
+brew tap mutasim77/aurafetch https://github.com/mutasim77/aurafetch
 brew trust --formula mutasim77/aurafetch/aurafetch # Homebrew 7+
 brew install mutasim77/aurafetch/aurafetch
 aurafetch
@@ -212,9 +212,11 @@ aurafetch
 
 On Homebrew versions without `brew trust`, skip that line. Trusting this single formula is narrower than trusting the whole tap. Homebrew installs a release ZIP without building Rust dependencies. You can also download the matching ZIP from [GitHub Releases](https://github.com/mutasim77/aurafetch/releases/tag/v0.2.0) and place `aurafetch` in your PATH.
 
-To verify the tap locally after installation, run `brew test mutasim77/aurafetch/aurafetch`. The tap also runs audit, install, and test in [its own macOS CI](https://github.com/mutasim77/homebrew-aurafetch/actions).
+If you tapped the older `homebrew-aurafetch` repository, switch its remote to this repository with `make brew-tap`, or run `brew tap --custom-remote mutasim77/aurafetch https://github.com/mutasim77/aurafetch`. Then run `brew update`.
 
-The exact `aurafetch` token was unlisted in [Homebrew Core](https://formulae.brew.sh/api/formula/aurafetch.json) when checked on 7 December 2026. This formula lives in a personal tap; Core inclusion would require a separate maintainer review. See the [release steps](docs/release.md) and [name check](docs/name-check.md).
+To verify the formula locally after installation, run `brew test mutasim77/aurafetch/aurafetch`. This repository runs audit, install, and test in [macOS CI](.github/workflows/homebrew.yml).
+
+The exact `aurafetch` token was unlisted in [Homebrew Core](https://formulae.brew.sh/api/formula/aurafetch.json) when checked on 7 December 2026. This formula is provided from the project repository; Core inclusion would require a separate maintainer review. See the [release steps](docs/release.md) and [name check](docs/name-check.md).
 
 ## Development
 
