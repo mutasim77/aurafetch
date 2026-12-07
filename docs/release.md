@@ -1,12 +1,12 @@
 # Publishing AuraFetch
 
-The project repository now exists at `mutasim77/aurafetch` and the local `main` branch is already pushed. It is private at the time of this update. A public Homebrew installation needs public release assets.
+The project repository now exists at `mutasim77/aurafetch` and the local `main` branch is already pushed. It is public. A Homebrew installation needs public release assets.
 
 ## Before the first release
 
 1. Run `make release-check` on macOS. Confirm every check passes and inspect the screenshots and README.
 2. Run `python3 scripts/check_name.py` again immediately before publication. A 404 is an availability observation, not a reservation.
-3. Make `mutasim77/aurafetch` public when ready to distribute openly. Confirm the pushed `main` branch matches the reviewed local commit.
+3. Confirm the public `mutasim77/aurafetch` repository and pushed `main` branch match the reviewed local commit.
 4. Create and push `v0.1.0` from that commit. The release workflow builds Apple Silicon and Intel ZIPs and a source tarball, then creates a GitHub release.
 5. Download and run the release binaries on their respective architectures. Check the source tarball includes `Cargo.lock`.
 

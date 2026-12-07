@@ -7,7 +7,7 @@ Checked 7 December 2026. These checks describe availability at that moment; they
 | Homebrew formula token `aurafetch` | No listing (HTTP 404) | [formula API](https://formulae.brew.sh/api/formula/aurafetch.json) |
 | Homebrew cask token `aurafetch` | No listing (HTTP 404) | [cask API](https://formulae.brew.sh/api/cask/aurafetch.json) |
 | crates.io crate `aurafetch` | No listing (HTTP 404) | [crates.io API](https://crates.io/api/v1/crates/aurafetch) |
-| GitHub `mutasim77/aurafetch` | Project repository exists (private at check time) | [repository API](https://api.github.com/repos/mutasim77/aurafetch) |
+| GitHub `mutasim77/aurafetch` | Project repository exists (public) | [repository API](https://api.github.com/repos/mutasim77/aurafetch) |
 | GitHub `mutasim77/homebrew-aurafetch` | No repository (HTTP 404) | [tap repository API](https://api.github.com/repos/mutasim77/homebrew-aurafetch) |
 | GitHub global repository names | Five matches, owned by other accounts | [search API](https://api.github.com/search/repositories?q=aurafetch+in:name) |
 

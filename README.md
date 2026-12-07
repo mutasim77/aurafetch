@@ -183,7 +183,7 @@ Place the generated file in your shell's completion directory. The prepared Home
 
 ## Homebrew release plan
 
-The exact `aurafetch` formula and cask tokens were unlisted in Homebrew when [checked on 7 December 2026](docs/name-check.md). The crate token was also unlisted. Several unrelated GitHub repositories use AuraFetch, while `mutasim77/aurafetch` is now the project repository and `mutasim77/homebrew-aurafetch` remains unoccupied. Availability can change.
+The exact `aurafetch` formula and cask tokens were unlisted in Homebrew when [checked on 7 December 2026](docs/name-check.md). The crate token was also unlisted. Several unrelated GitHub repositories use AuraFetch, while `mutasim77/aurafetch` is the public project repository and `mutasim77/homebrew-aurafetch` remains the planned tap path. Availability can change.
 
 The [Homebrew formula template](Formula/aurafetch.rb.in) builds from a checksum-pinned source release and tests CLI behavior. The [release workflow](.github/workflows/release.yml) is configured to publish Mac binaries and a source tarball when a version tag is pushed. After the public release exists:
 
