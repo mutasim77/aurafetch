@@ -52,7 +52,7 @@ aurafetch --wizard                  # Save your favorite setup
 
 The default theme is soft green and cream. There are seven layouts and seven color themes. Use `aurafetch --list-themes` or `aurafetch --help` to explore. `--no-color` and `NO_COLOR=1` work too.
 
-Your settings live at `~/Library/Application Support/aurafetch/config.toml`. CLI flags override them. Location is estimated from your public IP through [ipwho.is](https://ipwho.is/). Weather comes from [Open-Meteo](https://open-meteo.com/en/docs). These HTTPS lookups use a short timeout and a 15-minute local cache. Nothing is sent when you use `--offline` or `online = false` in your config. `--preview` uses sample data, and `--details` runs a slower Mac hardware probe.
+Your settings live at `~/Library/Application Support/aurafetch/config.toml`. CLI flags override them. Location is estimated from your public IP through [ipwho.is](https://ipwho.is/). Weather comes from [Open-Meteo](https://open-meteo.com/en/docs), whose free API is for non-commercial use. These HTTPS lookups use a short timeout and a 15-minute local cache. Nothing is sent when you use `--offline` or `online = false` in your config. `--preview` uses sample data, and `--details` runs a slower Mac hardware probe.
 
 ## Credits
 
