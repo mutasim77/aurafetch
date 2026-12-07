@@ -16,9 +16,7 @@ class Aurafetch < Formula
 
   def install
     system "cargo", "install", *std_cargo_args
-    bash_completion.install Utils.safe_popen_read(bin/"aurafetch", "--completions", "bash") => "aurafetch"
-    zsh_completion.install Utils.safe_popen_read(bin/"aurafetch", "--completions", "zsh") => "_aurafetch"
-    fish_completion.install Utils.safe_popen_read(bin/"aurafetch", "--completions", "fish") => "aurafetch.fish"
+    generate_completions_from_executable(bin/"aurafetch", "--completions")
   end
 
   test do
