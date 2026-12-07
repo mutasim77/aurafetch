@@ -1,6 +1,6 @@
 # Publishing AuraFetch
 
-The project repository now exists at `mutasim77/aurafetch` and the local `main` branch is already pushed. It is public. A Homebrew installation needs public release assets.
+The project repository now exists at `mutasim77/aurafetch` and the local `main` branch is already pushed. It is public, and v0.1.0 release assets plus the Homebrew tap are published. The steps below describe future releases.
 
 ## Before the first release
 

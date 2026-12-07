@@ -51,7 +51,7 @@ make run ARGS="--art orbit --theme nord"
 make watch
 ```
 
-`make help` lists every local command. `make build` creates `target/release/aurafetch`; `make install` adds it to Cargo's bin directory. Released Apple Silicon and Intel ZIPs will be available from GitHub after the first tagged release.
+`make help` lists every local command. `make build` creates `target/release/aurafetch`; `make install` adds it to Cargo's bin directory. Apple Silicon and Intel ZIPs are available from the [v0.1.0 release](https://github.com/mutasim77/aurafetch/releases/tag/v0.1.0).
 
 ### Everyday commands
 
@@ -181,23 +181,22 @@ aurafetch --completions fish > aurafetch.fish
 
 Place the generated file in your shell's completion directory. The prepared Homebrew formula installs Bash, Zsh, and Fish completions automatically.
 
-## Homebrew release plan
+## Install with Homebrew
 
-The exact `aurafetch` formula and cask tokens were unlisted in Homebrew when [checked on 7 December 2026](docs/name-check.md). The crate token was also unlisted. Several unrelated GitHub repositories use AuraFetch, while `mutasim77/aurafetch` is the public project repository and `mutasim77/homebrew-aurafetch` remains the planned tap path. Availability can change.
-
-The [Homebrew formula template](Formula/aurafetch.rb.in) builds from a checksum-pinned source release and tests CLI behavior. The [release workflow](.github/workflows/release.yml) is configured to publish Mac binaries and a source tarball when a version tag is pushed. After the public release exists:
+The [AuraFetch tap](https://github.com/mutasim77/homebrew-aurafetch) provides a source-built formula pinned to the v0.1.0 release archive and its SHA-256:
 
 ```sh
-make brew-formula REPO=mutasim77/aurafetch VERSION=0.1.0
-make brew-style
-# After copying the formula to the public homebrew-aurafetch tap:
-make brew-tap
-make brew-audit
-make brew-install
-make brew-test
+brew tap mutasim77/aurafetch
+brew trust --formula mutasim77/aurafetch/aurafetch # Homebrew 7+
+brew install mutasim77/aurafetch/aurafetch
+aurafetch
 ```
 
-The formula generator downloads the release source archive and fills its real SHA-256. The formula can then be moved to a `homebrew-aurafetch` tap. See the [Homebrew publication steps](packaging/README.md) and [full release sequence](docs/release.md). **These installation commands require a published release; no Homebrew formula is live yet.** Homebrew Core inclusion is a separate review by its maintainers.
+On Homebrew versions without `brew trust`, skip that line. Trusting this single formula is narrower than trusting the whole tap. The source build requires Rust and may install or upgrade Homebrew build dependencies. For a lighter install, download the matching ZIP from [GitHub Releases](https://github.com/mutasim77/aurafetch/releases/tag/v0.1.0) and place `aurafetch` in your PATH.
+
+To verify the tap locally after installation, run `brew test mutasim77/aurafetch/aurafetch`. The tap also runs audit, install, and test in [its own macOS CI](https://github.com/mutasim77/homebrew-aurafetch/actions).
+
+The exact `aurafetch` token was unlisted in [Homebrew Core](https://formulae.brew.sh/api/formula/aurafetch.json) when checked on 7 December 2026. This formula lives in a personal tap; Core inclusion would require a separate maintainer review. See the [release steps](docs/release.md) and [name check](docs/name-check.md).
 
 ## Development
 

@@ -6,7 +6,7 @@ VERSION := $(shell sed -n 's/^version = "\([^"]*\)"/\1/p' Cargo.toml | head -1)
 REPO ?= mutasim77/aurafetch
 TAP ?= mutasim77/aurafetch
 
-.PHONY: help run preview watch details json themes art init wizard fmt lint test check build install uninstall screenshots brew-formula brew-style brew-audit release-check smoke brew-tap brew-install brew-test clean
+.PHONY: help run preview watch details json themes art init wizard fmt lint test check build install uninstall screenshots brew-formula brew-style brew-audit release-check smoke brew-tap brew-trust brew-install brew-test clean
 
 help: ## Show local commands
 	@awk 'BEGIN {FS = ":.*## "} /^[a-zA-Z0-9_-]+:.*## / {printf "  %-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -78,6 +78,9 @@ brew-style: ## Check local formula style and Ruby syntax after generation
 
 brew-tap: ## Add the published Homebrew tap
 	brew tap $(TAP)
+
+brew-trust: ## Trust only the AuraFetch formula on Homebrew 7+
+	brew trust --formula $(TAP)/aurafetch
 
 brew-audit: ## Audit the formula by name after it is installed in a tap
 	brew audit --formula --strict $(TAP)/aurafetch
