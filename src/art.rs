@@ -2,7 +2,8 @@ use std::{fs, path::Path};
 use unicode_width::UnicodeWidthStr;
 
 pub const NAMES: &[&str] = &[
-    "aura", "orbit", "comet", "mountain", "circuit", "wave", "skyline", "none",
+    "aura", "mu", "taco", "pizza", "pancakes", "cat", "boba", "mushroom", "orbit", "comet",
+    "mountain", "circuit", "wave", "skyline", "none",
 ];
 
 #[derive(Clone, Debug)]
@@ -41,6 +42,70 @@ impl Art {
                 "  / /  \\ \\  ",
                 " /_/____\\_\\ ",
                 "    AURA     ",
+            ],
+            "mu" => &[
+                r"     .-''''-.     ",
+                r"   .'  .--.  '.   ",
+                r"  /   (•  •)   \  ",
+                r" |     \ ᴗ /     | ",
+                r" |    /| M U|\   | ",
+                r"  \  /_|____|_\ /  ",
+                r"   '._/  \  \_.'   ",
+                r"      \__\__/      ",
+            ],
+            "taco" => &[
+                r"      .-''''-.     ",
+                r"   .-'  *  * '-.   ",
+                r"  /  .-~~~~-.  \   ",
+                r" /  /  o  o  \  \  ",
+                r"|  |    ᴗ     |  | ",
+                r" \  \  ____  /  /  ",
+                r"  '._'------'_.'   ",
+                r"     '------'      ",
+            ],
+            "pizza" => &[
+                r"  .-------------.",
+                r"   \  o  *  o  / ",
+                r"    \ *  o  * /  ",
+                r"     \  o  o /   ",
+                r"      \ •  •/    ",
+                r"       \ ᴗ /     ",
+                r"        \_/      ",
+            ],
+            "pancakes" => &[
+                r"      .----.      ",
+                r"   .-( syrup )-.  ",
+                r"  /   •    •   \  ",
+                r" |      ᴗ      | ",
+                r"  \____________/  ",
+                r"  (____________)  ",
+                r"  (____________)  ",
+                r"   '----------'   ",
+            ],
+            "cat" => &[
+                r"  /\_/\   ",
+                r" ( o.o )  ",
+                r"  > ^ <   ",
+                r" /|   |\  ",
+                r"(_|___|_) ",
+            ],
+            "boba" => &[
+                r"      | |       ",
+                r"   .--| |--.    ",
+                r"  /  o   o  \   ",
+                r" |     ᴗ     |  ",
+                r" |  ●  ●  ●  |  ",
+                r" |   ●  ●    |  ",
+                r"  \_________/   ",
+            ],
+            "mushroom" => &[
+                r"     .-~~~-.     ",
+                r"   .'  o o  '.   ",
+                r"  /  o     o  \  ",
+                r" (_____________) ",
+                r"      |• •|      ",
+                r"      | ᴗ |      ",
+                r"      '---'      ",
             ],
             "orbit" => &[
                 "    .----.   ",
@@ -110,6 +175,7 @@ mod tests {
         for name in NAMES {
             let art = Art::builtin(name).unwrap();
             assert!(art.width <= 24);
+            assert!(art.lines.len() <= 24);
         }
     }
     #[test]

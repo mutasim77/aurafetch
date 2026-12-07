@@ -4,20 +4,20 @@
 
 <p align="center">
   <strong>A Mac-only system information CLI with personality.</strong><br>
-  Fast one-shot output, flexible ASCII art, six layouts, six themes, JSON, and a live dashboard.
+  Fast one-shot output, 15 ASCII art choices, six layouts, six themes, JSON, and a live dashboard.
 </p>
 
 <p align="center">
   <a href="#quick-start">Quick start</a> ·
   <a href="#make-it-yours">Art and themes</a> ·
   <a href="#configuration">Configuration</a> ·
-  <a href="#homebrew-release-plan">Homebrew</a> ·
+  <a href="#install-with-homebrew">Homebrew</a> ·
   <a href="#development">Development</a>
 </p>
 
 AuraFetch gathers Mac system information and presents it in a terminal card. It is written in Rust, works without Nerd Fonts, makes no network requests when you run it, and returns plain text when redirected. The default Aura palette is **amber and cyan**.
 
-> **Release status:** The project runs locally. The repository exists, but there is no public release, crates.io package, or Homebrew formula yet. The release and formula files are prepared for publication after a repository and version tag are created.
+> **Release status:** v0.2.0 is available on GitHub and from the [AuraFetch Homebrew tap](https://github.com/mutasim77/homebrew-aurafetch).
 
 ## See it
 
@@ -28,6 +28,10 @@ These images are styled terminal mockups generated directly from `aurafetch --pr
 | <img src="docs/assets/aura-terminal.png" alt="AuraFetch signature layout terminal mockup" width="560"> | <img src="docs/assets/comet-terminal.png" alt="AuraFetch comet art and modern layout terminal mockup" width="560"> |
 
 <p align="center"><img src="docs/assets/dashboard-terminal.png" alt="AuraFetch dashboard layout terminal mockup" width="720"></p>
+
+| Mu | Taco | Pizza | Pancakes |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/assets/mu-terminal.png" alt="Mu character in the AuraFetch terminal" width="280"> | <img src="docs/assets/taco-terminal.png" alt="Taco art in the AuraFetch terminal" width="280"> | <img src="docs/assets/pizza-terminal.png" alt="Pizza art in the AuraFetch terminal" width="280"> | <img src="docs/assets/pancakes-terminal.png" alt="Pancakes art in the AuraFetch terminal" width="280"> |
 
 The little comet-spirit is **Aura**, an original character for the project:
 
@@ -51,7 +55,7 @@ make run ARGS="--art orbit --theme nord"
 make watch
 ```
 
-`make help` lists every local command. `make build` creates `target/release/aurafetch`; `make install` adds it to Cargo's bin directory. Apple Silicon and Intel ZIPs are available from the [v0.1.0 release](https://github.com/mutasim77/aurafetch/releases/tag/v0.1.0).
+`make help` lists every local command. `make build` creates `target/release/aurafetch`; `make install` adds it to Cargo's bin directory. Apple Silicon and Intel ZIPs are available from the [v0.2.0 release](https://github.com/mutasim77/aurafetch/releases/tag/v0.2.0).
 
 ### Everyday commands
 
@@ -76,10 +80,24 @@ Run `aurafetch --help` for the complete flag list. In watch mode, press **q** or
 
 ### ASCII art
 
-AuraFetch includes eight art choices: `aura`, `orbit`, `comet`, `mountain`, `circuit`, `wave`, `skyline`, and `none`. The art is original and designed to fit beside system information. See them all with:
+AuraFetch includes 15 art choices. The new food drawings take inspiration from the delightful terminal art at [taco](https://git.io/taco), [pizza](https://git.io/pizzzza), and [pancakes](https://git.io/pancakes). Each preset is an original, compact drawing that fits beside the system information. Mu is a little character made for this project.
+
+| Character | Presets |
+| --- | --- |
+| Signature | `aura`, `mu` |
+| Snacks | `taco`, `pizza`, `pancakes`, `boba` |
+| Friends | `cat`, `mushroom`, `comet` |
+| Classic shapes | `orbit`, `mountain`, `circuit`, `wave`, `skyline` |
+| Off | `none` |
+
+See them all with:
 
 ```sh
 aurafetch --list-art
+aurafetch --preview --art mu
+aurafetch --preview --art taco
+aurafetch --preview --art pizza
+aurafetch --preview --art pancakes
 aurafetch --preview --art mountain
 aurafetch --preview --art orbit --art-position top
 aurafetch --preview --art circuit --art-color secondary
@@ -183,7 +201,7 @@ Place the generated file in your shell's completion directory. The prepared Home
 
 ## Install with Homebrew
 
-The [AuraFetch tap](https://github.com/mutasim77/homebrew-aurafetch) provides a source-built formula pinned to the v0.1.0 release archive and its SHA-256:
+The [AuraFetch tap](https://github.com/mutasim77/homebrew-aurafetch) provides a source-built formula pinned to the v0.2.0 release archive and its SHA-256:
 
 ```sh
 brew tap mutasim77/aurafetch
@@ -192,7 +210,7 @@ brew install mutasim77/aurafetch/aurafetch
 aurafetch
 ```
 
-On Homebrew versions without `brew trust`, skip that line. Trusting this single formula is narrower than trusting the whole tap. The source build requires Rust and may install or upgrade Homebrew build dependencies. For a lighter install, download the matching ZIP from [GitHub Releases](https://github.com/mutasim77/aurafetch/releases/tag/v0.1.0) and place `aurafetch` in your PATH.
+On Homebrew versions without `brew trust`, skip that line. Trusting this single formula is narrower than trusting the whole tap. The source build requires Rust and may install or upgrade Homebrew build dependencies. For a lighter install, download the matching ZIP from [GitHub Releases](https://github.com/mutasim77/aurafetch/releases/tag/v0.2.0) and place `aurafetch` in your PATH.
 
 To verify the tap locally after installation, run `brew test mutasim77/aurafetch/aurafetch`. The tap also runs audit, install, and test in [its own macOS CI](https://github.com/mutasim77/homebrew-aurafetch/actions).
 

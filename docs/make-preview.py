@@ -5,7 +5,7 @@ from subprocess import check_output
 from html import escape
 
 root = Path(__file__).resolve().parents[1]
-binary = root / "target" / "debug" / "aurafetch"
+binary = root / "target" / "release" / "aurafetch"
 lines = check_output([str(binary), "--preview", "--layout", "aura", "--no-color"], text=True).splitlines()
 width = max(len(line) for line in lines) * 8.2 + 52
 height = len(lines) * 19 + 76

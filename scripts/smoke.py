@@ -14,8 +14,12 @@ assert "macOS" in run("--preview", "--art", "comet", "--no-color")
 assert "o  o" in run("--preview", "--art", "comet", "--no-color")
 assert "A U R A F E T C H" in run("--preview", "--art-file", "examples/art.txt", "--no-color")
 assert "comet" in run("--list-art")
+for preset, mark in [("mu", "M U"), ("taco", "~~~~"), ("pizza", "\\_/"),
+                     ("pancakes", "syrup"), ("cat", "o.o"),
+                     ("boba", "●"), ("mushroom", "~~~")]:
+    assert mark in run("--preview", "--art", preset, "--no-color"), preset
 assert "#compdef aurafetch" in run("--completions", "zsh")
 reading = json.loads(run("--json"))
 assert reading["os"] and "macOS" in reading["os"]
 assert reading["memory_total"] > 0
-print("Smoke checks passed: preview, custom art, gallery, completions, macOS JSON")
+print("Smoke checks passed: preview, all cute art, custom art, gallery, completions, macOS JSON")

@@ -1,8 +1,15 @@
 #!/usr/bin/env python3
 """Render real AuraFetch preview output as shareable terminal mockups."""
 from pathlib import Path
+import errno
+import fcntl
+import os
+import pty
+import re
+import struct
 import subprocess
 import sys
+import termios
 
 try:
     from PIL import Image, ImageDraw, ImageFont
@@ -17,18 +24,66 @@ FONT = ImageFont.truetype(FONT_PATH, 23)
 SMALL = ImageFont.truetype(FONT_PATH, 19)
 SCENES = [
     ("aura-terminal.png", "Aura / signature", ["--preview", "--theme", "aura"], "#FFB13A"),
+    ("mu-terminal.png", "Mu / signature", ["--preview", "--art", "mu", "--theme", "aura"], "#FFB13A"),
+    ("taco-terminal.png", "Taco / classic", ["--preview", "--layout", "classic", "--art", "taco", "--theme", "gruvbox"], "#E9B44C"),
+    ("pizza-terminal.png", "Pizza / modern", ["--preview", "--layout", "modern", "--art", "pizza", "--theme", "aura"], "#FFB13A"),
+    ("pancakes-terminal.png", "Pancakes / signature", ["--preview", "--art", "pancakes", "--theme", "gruvbox"], "#E9B44C"),
     ("comet-terminal.png", "Comet / modern", ["--preview", "--layout", "modern", "--art", "comet", "--art-position", "top", "--theme", "nord"], "#41DAD0"),
     ("dashboard-terminal.png", "Circuit / dashboard", ["--preview", "--layout", "dashboard", "--art", "circuit", "--theme", "gruvbox"], "#E9B44C"),
 ]
+ANSI = re.compile(r"\x1b\[([\d;]*)m")
+
+
+def colored_preview(args):
+    """Use a pseudo terminal so the CLI emits the colors users actually see."""
+    master, slave = pty.openpty()
+    fcntl.ioctl(slave, termios.TIOCSWINSZ, struct.pack("HHHH", 40, 120, 0, 0))
+    env = os.environ.copy()
+    env.pop("NO_COLOR", None)
+    process = subprocess.Popen([str(BIN), *args], stdin=subprocess.DEVNULL,
+                               stdout=slave, stderr=slave, env=env)
+    os.close(slave)
+    chunks = []
+    try:
+        while True:
+            try:
+                chunk = os.read(master, 65536)
+            except OSError as error:
+                if error.errno == errno.EIO:
+                    break
+                raise
+            if not chunk:
+                break
+            chunks.append(chunk)
+    finally:
+        os.close(master)
+    if process.wait() != 0:
+        sys.exit("AuraFetch preview failed")
+    return b"".join(chunks).decode().replace("\r\n", "\n").rstrip("\n").splitlines()
+
+
+def draw_ansi_line(draw, x, y, line, fallback):
+    color = fallback
+    start = 0
+    for match in ANSI.finditer(line):
+        segment = line[start:match.start()]
+        draw.text((x, y), segment, font=FONT, fill=color)
+        x += FONT.getlength(segment)
+        codes = match.group(1).split(";")
+        if len(codes) == 5 and codes[:2] == ["38", "2"]:
+            color = tuple(map(int, codes[2:]))
+        elif codes == ["0"]:
+            color = fallback
+        start = match.end()
+    draw.text((x, y), line[start:], font=FONT, fill=color)
 
 if not BIN.exists():
     sys.exit("Build first with: make build")
 OUT.mkdir(exist_ok=True)
 for filename, label, args, accent in SCENES:
-    output = subprocess.check_output([str(BIN), *args, "--no-color"], text=True)
-    lines = output.rstrip("\n").splitlines()
+    lines = colored_preview(args)
     cell_width = FONT.getlength("M")
-    cols = max(len(line) for line in lines)
+    cols = max(len(ANSI.sub("", line)) for line in lines)
     width = int(max(1300, cols * cell_width + 160))
     height = int(160 + len(lines) * 34 + 65)
     image = Image.new("RGB", (width, height), "#04121B")
@@ -42,9 +97,7 @@ for filename, label, args, accent in SCENES:
     draw.text((55, 117), "$ aurafetch " + " ".join(args), font=SMALL, fill=accent)
     y = 163
     for line in lines:
-        border = line.startswith(("╭", "├", "╰"))
-        ink = accent if border else "#D6E6E9"
-        draw.text((55, y), line, font=FONT, fill=ink)
+        draw_ansi_line(draw, 55, y, line, "#D6E6E9")
         y += 34
     draw.text((55, height - 52), "CAPTURED PREVIEW  ·  SAMPLE DATA", font=SMALL, fill="#72919B")
     path = OUT / filename
