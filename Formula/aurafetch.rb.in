@@ -21,7 +21,7 @@ class Aurafetch < Formula
 
   def install
     resource("aurafetch-binary").stage do
-      bin.install Dir["aurafetch-*/aurafetch"].fetch(0)
+      bin.install Dir["aurafetch", "aurafetch-*/aurafetch"].fetch(0)
     end
     generate_completions_from_executable(bin/"aurafetch", "--completions")
   end
