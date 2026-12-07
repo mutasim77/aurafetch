@@ -6,7 +6,7 @@ from html import escape
 
 root = Path(__file__).resolve().parents[1]
 binary = root / "target" / "release" / "aurafetch"
-lines = check_output([str(binary), "--preview", "--layout", "aura", "--no-color"], text=True).splitlines()
+lines = check_output([str(binary), "--preview", "--layout", "portrait", "--art", "bejkon", "--theme", "matcha", "--no-color"], text=True).splitlines()
 width = max(len(line) for line in lines) * 8.2 + 52
 height = len(lines) * 19 + 76
 parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width:.0f}" height="{height}" viewBox="0 0 {width:.0f} {height}">',

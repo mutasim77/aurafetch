@@ -22,14 +22,13 @@ OUT = ROOT / "docs" / "assets"
 FONT_PATH = "/System/Library/Fonts/Menlo.ttc"
 FONT = ImageFont.truetype(FONT_PATH, 23)
 SMALL = ImageFont.truetype(FONT_PATH, 19)
+BRAILLE = ImageFont.truetype("/System/Library/Fonts/Apple Braille.ttf", 20)
 SCENES = [
-    ("aura-terminal.png", "Aura / signature", ["--preview", "--theme", "aura"], "#FFB13A"),
-    ("mu-terminal.png", "Mu / signature", ["--preview", "--art", "mu", "--theme", "aura"], "#FFB13A"),
+    ("portrait-terminal.png", "Portrait / matcha", ["--preview", "--layout", "portrait", "--art", "bejkon", "--theme", "matcha", "--art-color", "secondary"], "#87DD93"),
+    ("aura-terminal.png", "Aura / signature", ["--preview", "--layout", "aura", "--art", "aura", "--theme", "aura"], "#FFB13A"),
     ("taco-terminal.png", "Taco / classic", ["--preview", "--layout", "classic", "--art", "taco", "--theme", "gruvbox"], "#E9B44C"),
     ("pizza-terminal.png", "Pizza / modern", ["--preview", "--layout", "modern", "--art", "pizza", "--theme", "aura"], "#FFB13A"),
-    ("pancakes-terminal.png", "Pancakes / signature", ["--preview", "--art", "pancakes", "--theme", "gruvbox"], "#E9B44C"),
     ("comet-terminal.png", "Comet / modern", ["--preview", "--layout", "modern", "--art", "comet", "--art-position", "top", "--theme", "nord"], "#41DAD0"),
-    ("dashboard-terminal.png", "Circuit / dashboard", ["--preview", "--layout", "dashboard", "--art", "circuit", "--theme", "gruvbox"], "#E9B44C"),
 ]
 ANSI = re.compile(r"\x1b\[([\d;]*)m")
 
@@ -63,34 +62,43 @@ def colored_preview(args):
 
 
 def draw_ansi_line(draw, x, y, line, fallback):
+    def segment(text, ink, x):
+        for char in text:
+            if "\u2800" <= char <= "\u28ff":
+                draw.text((x, y + 4), char, font=BRAILLE, fill=ink)
+                x += FONT.getlength("M")
+            else:
+                draw.text((x, y), char, font=FONT, fill=ink)
+                x += FONT.getlength(char)
+        return x
+
     color = fallback
     start = 0
     for match in ANSI.finditer(line):
-        segment = line[start:match.start()]
-        draw.text((x, y), segment, font=FONT, fill=color)
-        x += FONT.getlength(segment)
+        x = segment(line[start:match.start()], color, x)
         codes = match.group(1).split(";")
         if len(codes) == 5 and codes[:2] == ["38", "2"]:
             color = tuple(map(int, codes[2:]))
         elif codes == ["0"]:
             color = fallback
         start = match.end()
-    draw.text((x, y), line[start:], font=FONT, fill=color)
+    segment(line[start:], color, x)
 
 if not BIN.exists():
     sys.exit("Build first with: make build")
 OUT.mkdir(exist_ok=True)
 for filename, label, args, accent in SCENES:
     lines = colored_preview(args)
+    portrait = filename == "portrait-terminal.png"
     cell_width = FONT.getlength("M")
     cols = max(len(ANSI.sub("", line)) for line in lines)
     width = int(max(1300, cols * cell_width + 160))
     height = int(160 + len(lines) * 34 + 65)
-    image = Image.new("RGB", (width, height), "#04121B")
+    image = Image.new("RGB", (width, height), "#050A08" if portrait else "#04121B")
     draw = ImageDraw.Draw(image)
-    draw.rounded_rectangle((20, 20, width - 20, height - 20), radius=24, fill="#0B1B27", outline="#254453", width=2)
-    draw.rounded_rectangle((21, 21, width - 21, 101), radius=24, fill="#102633")
-    draw.rectangle((21, 75, width - 21, 101), fill="#102633")
+    draw.rounded_rectangle((20, 20, width - 20, height - 20), radius=24, fill="#0A1510" if portrait else "#0B1B27", outline="#356B48" if portrait else "#254453", width=2)
+    draw.rounded_rectangle((21, 21, width - 21, 101), radius=24, fill="#102019" if portrait else "#102633")
+    draw.rectangle((21, 75, width - 21, 101), fill="#102019" if portrait else "#102633")
     for x, color in ((56, "#F4785D"), (80, "#FFC15D"), (104, "#4ED2BD")):
         draw.ellipse((x - 7, 54 - 7, x + 7, 54 + 7), fill=color)
     draw.text((145, 43), f"aurafetch  /  {label}", font=SMALL, fill="#B8D5DC")

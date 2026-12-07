@@ -69,6 +69,7 @@ smoke: build ## Check preview, art, completions, and Mac JSON
 screenshots: build ## Render the README terminal mockup PNGs
 	$(PYTHON) docs/render_mockups.py
 	$(PYTHON) docs/make-preview.py
+	$(PYTHON) docs/make-banner.py
 
 brew-formula: ## Generate Formula/aurafetch.rb after a tagged GitHub release
 	$(PYTHON) scripts/generate_formula.py --repo $(REPO) --version $(VERSION)

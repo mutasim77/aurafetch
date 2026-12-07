@@ -155,12 +155,92 @@ fn paint_art(line: &str, t: Theme, style: &str, index: usize, total: usize, colo
     theme::paint(line, rgb, color)
 }
 
+fn portrait(
+    data: &[(&'static str, &'static str, String)],
+    c: &Config,
+    art: &Art,
+    width: usize,
+    t: Theme,
+    color: bool,
+) -> String {
+    let panel_width = (width - art.width - 2).min(56);
+    let label_width = 10;
+    let value_width = panel_width - label_width - 5;
+    let body_rows = data.len().max(art.lines.len().saturating_sub(2));
+    let title = " AURAFETCH ";
+    let top = if c.borders {
+        format!(
+            "╭──{title}{}╮",
+            "─".repeat(panel_width - 4 - UnicodeWidthStr::width(title))
+        )
+    } else {
+        pad("AURAFETCH", panel_width)
+    };
+    let bottom = if c.borders {
+        format!("╰{}╯", "─".repeat(panel_width - 2))
+    } else {
+        " ".repeat(panel_width)
+    };
+    let mut out = String::new();
+    for index in 0..body_rows + 2 {
+        let art_line = art.lines.get(index).map(String::as_str).unwrap_or("");
+        let left = paint_art(
+            &pad(art_line, art.width),
+            t,
+            &c.art_color,
+            index,
+            art.lines.len(),
+            color,
+        );
+        let right = if index == 0 {
+            muted(&top, t, color)
+        } else if index == body_rows + 1 {
+            muted(&bottom, t, color)
+        } else {
+            let (key, value) = data
+                .get(index - 1)
+                .map(|(icon, label, value)| {
+                    let key = if c.icons {
+                        format!("{icon} {label}")
+                    } else {
+                        (*label).into()
+                    };
+                    (key, value.as_str())
+                })
+                .unwrap_or((String::new(), ""));
+            let key = accent(&pad(&key, label_width), t, color);
+            let value = secondary(&pad(&truncate(value, value_width), value_width), t, color);
+            if c.borders {
+                format!(
+                    "{} {key} {value} {}",
+                    muted("│", t, color),
+                    muted("│", t, color)
+                )
+            } else {
+                format!(" {key} {value}  ")
+            }
+        };
+        out.push_str(&format!("{left}  {right}\n"));
+    }
+    out
+}
+
 pub fn render(r: &Reading, c: &Config, art: &Art, width: usize, color: bool) -> String {
     let t = theme::customized(theme::get(&c.theme), c);
     let data = rows(r, c);
     let max = width.max(1);
+    if c.layout == "portrait"
+        && c.logo
+        && !art.lines.is_empty()
+        && c.art_position == "left"
+        && max >= art.width + 44
+    {
+        return portrait(&data, c, art, max, t, color);
+    }
     let mode = if max < 48 {
         "compact"
+    } else if c.layout == "portrait" {
+        "aura"
     } else {
         c.layout.as_str()
     };
@@ -368,6 +448,7 @@ mod tests {
         let r = crate::preview::sample();
         let c = Config {
             layout: "minimal".into(),
+            icons: true,
             ..Config::default()
         };
         assert_eq!(
@@ -429,6 +510,7 @@ mod tests {
     fn all_layouts_render() {
         let r = crate::preview::sample();
         for layout in [
+            "portrait",
             "aura",
             "classic",
             "minimal",
@@ -447,6 +529,23 @@ mod tests {
                     .lines()
                     .all(|line| UnicodeWidthStr::width(line) <= 80),
                 "{layout} exceeded width"
+            );
+        }
+    }
+    #[test]
+    fn portrait_matches_art_height_and_stays_in_bounds() {
+        let art = Art::builtin("bejkon").unwrap();
+        let reading = crate::preview::sample();
+        let config = Config::default();
+        for width in [80, 120] {
+            let output = render(&reading, &config, &art, width, false);
+            assert_eq!(output.lines().count(), art.lines.len());
+            assert!(output.contains("╭── AURAFETCH "));
+            assert!(output.contains("Packages"));
+            assert!(
+                output
+                    .lines()
+                    .all(|line| UnicodeWidthStr::width(line) <= width)
             );
         }
     }

@@ -25,4 +25,4 @@ The default command makes no network requests. The detailed probe can be slower 
 - [Ratatui](https://github.com/ratatui/ratatui): full-screen widget approach; AuraFetch uses direct rendering for the default one-shot view.
 - [awesome-fetch](https://github.com/beucismis/awesome-fetch): catalog of other fetch tools.
 
-AuraFetch's built-in art and rendering code are original.
+AuraFetch's rendering code and smaller built-in art are original. The Bejkon portrait is included under MIT with its [upstream license](../assets/bejkon2-LICENSE.txt).

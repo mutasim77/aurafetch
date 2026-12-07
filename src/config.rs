@@ -48,10 +48,10 @@ pub struct Config {
 impl Default for Config {
     fn default() -> Self {
         Self {
-            layout: "aura".into(),
-            theme: "aura".into(),
+            layout: "portrait".into(),
+            theme: "matcha".into(),
             modules: MODULES.iter().map(|s| (*s).into()).collect(),
-            icons: true,
+            icons: false,
             borders: true,
             logo: true,
             separator: "  ".into(),
@@ -61,10 +61,10 @@ impl Default for Config {
             secondary: None,
             muted: None,
             logo_lines: None,
-            art: "aura".into(),
+            art: "bejkon".into(),
             art_file: None,
             art_position: "left".into(),
-            art_color: "gradient".into(),
+            art_color: "secondary".into(),
             details: false,
         }
     }
@@ -95,6 +95,7 @@ impl Config {
     pub fn validate(&self) -> Result<(), String> {
         if ![
             "aura",
+            "portrait",
             "classic",
             "minimal",
             "modern",
@@ -107,6 +108,7 @@ impl Config {
         }
         if ![
             "aura",
+            "matcha",
             "catppuccin",
             "tokyo-night",
             "nord",

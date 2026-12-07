@@ -6,7 +6,13 @@ pub struct Theme {
     pub muted: (u8, u8, u8),
 }
 
-pub const THEMES: [Theme; 6] = [
+pub const THEMES: [Theme; 7] = [
+    Theme {
+        name: "matcha",
+        accent: (135, 221, 147),
+        secondary: (232, 242, 233),
+        muted: (145, 178, 150),
+    },
     Theme {
         name: "aura",
         accent: (255, 177, 58),

@@ -2,8 +2,8 @@ use std::{fs, path::Path};
 use unicode_width::UnicodeWidthStr;
 
 pub const NAMES: &[&str] = &[
-    "aura", "mu", "taco", "pizza", "pancakes", "cat", "boba", "mushroom", "orbit", "comet",
-    "mountain", "circuit", "wave", "skyline", "none",
+    "bejkon", "aura", "mu", "taco", "pizza", "pancakes", "cat", "boba", "mushroom", "orbit",
+    "comet", "mountain", "circuit", "wave", "skyline", "none",
 ];
 
 #[derive(Clone, Debug)]
@@ -16,13 +16,13 @@ impl Art {
     pub fn from_lines(lines: Vec<String>) -> Result<Self, String> {
         if lines.len() > 24
             || lines.iter().any(|line| {
-                UnicodeWidthStr::width(line.as_str()) > 24
+                UnicodeWidthStr::width(line.as_str()) > 40
                     || line.chars().any(|c| c.is_control() && c != '\t')
                     || line.contains('\t')
             })
         {
             return Err(
-                "art must have at most 24 lines, 24 columns per line, and no control characters"
+                "art must have at most 24 lines, 40 columns per line, and no control characters"
                     .into(),
             );
         }
@@ -34,6 +34,14 @@ impl Art {
         Ok(Self { lines, width })
     }
     pub fn builtin(name: &str) -> Result<Self, String> {
+        if name == "bejkon" {
+            return Self::from_lines(
+                include_str!("../assets/bejkon2.txt")
+                    .lines()
+                    .map(str::to_owned)
+                    .collect(),
+            );
+        }
         let lines: &[&str] = match name {
             "aura" => &[
                 "     /\\     ",
@@ -174,13 +182,13 @@ mod tests {
     fn all_presets_fit() {
         for name in NAMES {
             let art = Art::builtin(name).unwrap();
-            assert!(art.width <= 24);
+            assert!(art.width <= 40);
             assert!(art.lines.len() <= 24);
         }
     }
     #[test]
     fn rejects_terminal_controls_and_wide_art() {
         assert!(Art::from_lines(vec!["\x1b[31m".into()]).is_err());
-        assert!(Art::from_lines(vec!["x".repeat(25)]).is_err());
+        assert!(Art::from_lines(vec!["x".repeat(41)]).is_err());
     }
 }

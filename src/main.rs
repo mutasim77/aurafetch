@@ -25,6 +25,7 @@ use std::{
 #[derive(Clone, Copy, Debug, ValueEnum)]
 enum Layout {
     Aura,
+    Portrait,
     Classic,
     Minimal,
     Modern,
@@ -35,6 +36,7 @@ impl Layout {
     fn as_str(self) -> &'static str {
         match self {
             Self::Aura => "aura",
+            Self::Portrait => "portrait",
             Self::Classic => "classic",
             Self::Minimal => "minimal",
             Self::Modern => "modern",
@@ -216,7 +218,9 @@ fn wizard(path: &std::path::Path) -> Result<(), String> {
         return Err(format!("{} already exists", path.display()));
     }
     let mut cfg = config::Config::default();
-    println!("AuraFetch setup\nLayouts: aura, classic, minimal, modern, dashboard, compact");
+    println!(
+        "AuraFetch setup\nLayouts: portrait, aura, classic, minimal, modern, dashboard, compact"
+    );
     cfg.layout = ask("Layout", &cfg.layout)?;
     println!(
         "Themes: {}",

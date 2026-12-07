@@ -1,27 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="626" height="494" viewBox="0 0 626 494">
+<svg xmlns="http://www.w3.org/2000/svg" width="708" height="456" viewBox="0 0 708 456">
 <rect width="100%" height="100%" rx="18" fill="#071622"/>
 <circle cx="26" cy="26" r="5" fill="#ff6b50"/><circle cx="44" cy="26" r="5" fill="#ffb13a"/><circle cx="62" cy="26" r="5" fill="#41dad0"/>
 <text x="88" y="31" fill="#8ba7ae" font-family="monospace" font-size="12">aurafetch --preview</text>
-<text x="24" y="65" fill="#ffb13a" font-family="Menlo,Consolas,monospace" font-size="13" xml:space="preserve">╭────────────────────────────────────────────────────────────────────╮</text>
-<text x="24" y="84" fill="#ffb13a" font-family="Menlo,Consolas,monospace" font-size="13" xml:space="preserve">│ A U R A F E T C H                                                  │</text>
-<text x="24" y="103" fill="#ffb13a" font-family="Menlo,Consolas,monospace" font-size="13" xml:space="preserve">├────────────────────────────────────────────────────────────────────┤</text>
-<text x="24" y="122" fill="#d7e5e8" font-family="Menlo,Consolas,monospace" font-size="13" xml:space="preserve">│      /\        ◈ OS       macOS 26                                 │</text>
-<text x="24" y="141" fill="#d7e5e8" font-family="Menlo,Consolas,monospace" font-size="13" xml:space="preserve">│     /  \       ⌘ Host     studio-mac                               │</text>
-<text x="24" y="160" fill="#d7e5e8" font-family="Menlo,Consolas,monospace" font-size="13" xml:space="preserve">│    / /\ \      ◇ Kernel   25.6.0                                   │</text>
-<text x="24" y="179" fill="#d7e5e8" font-family="Menlo,Consolas,monospace" font-size="13" xml:space="preserve">│   / /  \ \     ▣ Arch     aarch64                                  │</text>
-<text x="24" y="198" fill="#d7e5e8" font-family="Menlo,Consolas,monospace" font-size="13" xml:space="preserve">│  /_/____\_\    ▤ Device   MacBook Pro (sample)                     │</text>
-<text x="24" y="217" fill="#d7e5e8" font-family="Menlo,Consolas,monospace" font-size="13" xml:space="preserve">│     AURA       ▥ CPU      Apple M4 Pro (sample)                    │</text>
-<text x="24" y="236" fill="#d7e5e8" font-family="Menlo,Consolas,monospace" font-size="13" xml:space="preserve">│                ▧ GPU      Apple M4 Pro GPU                         │</text>
-<text x="24" y="255" fill="#d7e5e8" font-family="Menlo,Consolas,monospace" font-size="13" xml:space="preserve">│                ▦ Memory   8.0 GiB / 16.0 GiB                       │</text>
-<text x="24" y="274" fill="#d7e5e8" font-family="Menlo,Consolas,monospace" font-size="13" xml:space="preserve">│                ◫ Swap     0 B / 4.0 GiB                            │</text>
-<text x="24" y="293" fill="#d7e5e8" font-family="Menlo,Consolas,monospace" font-size="13" xml:space="preserve">│                ▰ Storage  256.0 GiB / 512.0 GiB                    │</text>
-<text x="24" y="312" fill="#d7e5e8" font-family="Menlo,Consolas,monospace" font-size="13" xml:space="preserve">│                ◉ Battery  83%                                      │</text>
-<text x="24" y="331" fill="#d7e5e8" font-family="Menlo,Consolas,monospace" font-size="13" xml:space="preserve">│                ◷ Uptime   1d 3h 42m                                │</text>
-<text x="24" y="350" fill="#d7e5e8" font-family="Menlo,Consolas,monospace" font-size="13" xml:space="preserve">│                ❯ Shell    zsh                                      │</text>
-<text x="24" y="369" fill="#d7e5e8" font-family="Menlo,Consolas,monospace" font-size="13" xml:space="preserve">│                ▣ Terminal iTerm2                                   │</text>
-<text x="24" y="388" fill="#d7e5e8" font-family="Menlo,Consolas,monospace" font-size="13" xml:space="preserve">│                ▣ Display  Color LCD 3024 × 1964 @ 120 Hz           │</text>
-<text x="24" y="407" fill="#d7e5e8" font-family="Menlo,Consolas,monospace" font-size="13" xml:space="preserve">│                ◈ Desktop  Aqua                                     │</text>
-<text x="24" y="426" fill="#d7e5e8" font-family="Menlo,Consolas,monospace" font-size="13" xml:space="preserve">│                ◇ WM       WindowServer                             │</text>
-<text x="24" y="445" fill="#d7e5e8" font-family="Menlo,Consolas,monospace" font-size="13" xml:space="preserve">│                ▤ Packages 312 Homebrew formulae                    │</text>
-<text x="24" y="464" fill="#ffb13a" font-family="Menlo,Consolas,monospace" font-size="13" xml:space="preserve">╰────────────────────────────────────────────────────────────────────╯</text>
+<text x="24" y="65" fill="#ffb13a" font-family="Menlo,Consolas,monospace" font-size="13" xml:space="preserve">   ⡏⠉⠉⠉⠉⠉⠉⠋⠉⠉⠉⠉⠉⠉⠋⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠙⠉⠉⠉⠹  ╭── AURAFETCH ──────────────────────────────╮</text>
+<text x="24" y="84" fill="#ffb13a" font-family="Menlo,Consolas,monospace" font-size="13" xml:space="preserve">   ⡇⢸⣿⡟⠛⢿⣷⠀⢸⣿⡟⠛⢿⣷⡄⢸⣿⡇⠀⢸⣿⡇⢸⣿⡇⠀⢸⣿⡇⠀  │ OS         macOS 26                       │</text>
+<text x="24" y="103" fill="#ffb13a" font-family="Menlo,Consolas,monospace" font-size="13" xml:space="preserve">   ⡇⢸⣿⣧⣤⣾⠿⠀⢸⣿⣇⣀⣸⡿⠃⢸⣿⡇⠀⢸⣿⡇⢸⣿⣇⣀⣸⣿⡇⠀  │ Host       studio-mac                     │</text>
+<text x="24" y="122" fill="#d7e5e8" font-family="Menlo,Consolas,monospace" font-size="13" xml:space="preserve">   ⡇⢸⣿⡏⠉⢹⣿⡆⢸⣿⡟⠛⢻⣷⡄⢸⣿⡇⠀⢸⣿⡇⢸⣿⡏⠉⢹⣿⡇⠀  │ Kernel     25.6.0                         │</text>
+<text x="24" y="141" fill="#d7e5e8" font-family="Menlo,Consolas,monospace" font-size="13" xml:space="preserve">   ⡇⢸⣿⣧⣤⣼⡿⠃⢸⣿⡇⠀⢸⣿⡇⠸⣿⣧⣤⣼⡿⠁⢸⣿⡇⠀⢸⣿⡇⠀  │ Arch       aarch64                        │</text>
+<text x="24" y="160" fill="#d7e5e8" font-family="Menlo,Consolas,monospace" font-size="13" xml:space="preserve">   ⣇⣀⣀⣀⣀⣀⣀⣄⣀⣀⣀⣀⣀⣀⣀⣠⣀⡈⠉⣁⣀⣄⣀⣀⣀⣠⣀⣀⣀⣰  │ Device     MacBook Pro (sample)           │</text>
+<text x="24" y="179" fill="#d7e5e8" font-family="Menlo,Consolas,monospace" font-size="13" xml:space="preserve">   ⣇⣿⠘⣿⣿⣿⡿⡿⣟⣟⢟⢟⢝⠵⡝⣿⡿⢂⣼⣿⣷⣌⠩⡫⡻⣝⠹⢿⣿⣷  │ CPU        Apple M4 Pro (sample)          │</text>
+<text x="24" y="198" fill="#d7e5e8" font-family="Menlo,Consolas,monospace" font-size="13" xml:space="preserve">   ⡆⣿⣆⠱⣝⡵⣝⢅⠙⣿⢕⢕⢕⢕⢝⣥⢒⠅⣿⣿⣿⡿⣳⣌⠪⡪⣡⢑⢝⣇  │ GPU        Apple M4 Pro GPU               │</text>
+<text x="24" y="217" fill="#d7e5e8" font-family="Menlo,Consolas,monospace" font-size="13" xml:space="preserve">   ⡆⣿⣿⣦⠹⣳⣳⣕⢅⠈⢗⢕⢕⢕⢕⢕⢈⢆⠟⠋⠉⠁⠉⠉⠁⠈⠼⢐⢕⢽  │ Memory     8.0 GiB / 16.0 GiB             │</text>
+<text x="24" y="236" fill="#d7e5e8" font-family="Menlo,Consolas,monospace" font-size="13" xml:space="preserve">   ⡗⢰⣶⣶⣦⣝⢝⢕⢕⠅⡆⢕⢕⢕⢕⢕⣴⠏⣠⡶⠛⡉⡉⡛⢶⣦⡀⠐⣕⢕  │ Swap       0 B / 4.0 GiB                  │</text>
+<text x="24" y="255" fill="#d7e5e8" font-family="Menlo,Consolas,monospace" font-size="13" xml:space="preserve">   ⡝⡄⢻⢟⣿⣿⣷⣕⣕⣅⣿⣔⣕⣵⣵⣿⣿⢠⣿⢠⣮⡈⣌⠨⠅⠹⣷⡀⢱⢕  │ Storage    256.0 GiB / 512.0 GiB          │</text>
+<text x="24" y="274" fill="#d7e5e8" font-family="Menlo,Consolas,monospace" font-size="13" xml:space="preserve">   ⡝⡵⠟⠈⢀⣀⣀⡀⠉⢿⣿⣿⣿⣿⣿⣿⣿⣼⣿⢈⡋⠴⢿⡟⣡⡇⣿⡇⡀⢕  │ Battery    83%                            │</text>
+<text x="24" y="293" fill="#d7e5e8" font-family="Menlo,Consolas,monospace" font-size="13" xml:space="preserve">   ⡝⠁⣠⣾⠟⡉⡉⡉⠻⣦⣻⣿⣿⣿⣿⣿⣿⣿⣿⣧⠸⣿⣦⣥⣿⡇⡿⣰⢗⢄  │ Uptime     1d 3h 42m                      │</text>
+<text x="24" y="312" fill="#d7e5e8" font-family="Menlo,Consolas,monospace" font-size="13" xml:space="preserve">   ⠁⢰⣿⡏⣴⣌⠈⣌⠡⠈⢻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣬⣉⣉⣁⣄⢖⢕⢕⢕  │ Shell      zsh                            │</text>
+<text x="24" y="331" fill="#d7e5e8" font-family="Menlo,Consolas,monospace" font-size="13" xml:space="preserve">   ⡀⢻⣿⡇⢙⠁⠴⢿⡟⣡⡆⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣵⣵⣿  │ Terminal   iTerm2                         │</text>
+<text x="24" y="350" fill="#d7e5e8" font-family="Menlo,Consolas,monospace" font-size="13" xml:space="preserve">   ⡻⣄⣻⣿⣌⠘⢿⣷⣥⣿⠇⣿⣿⣿⣿⣿⣿⠛⠻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿  │ Display    Color LCD 3024 × 1964 @ 120 Hz │</text>
+<text x="24" y="369" fill="#d7e5e8" font-family="Menlo,Consolas,monospace" font-size="13" xml:space="preserve">   ⣷⢄⠻⣿⣟⠿⠦⠍⠉⣡⣾⣿⣿⣿⣿⣿⣿⢸⣿⣦⠙⣿⣿⣿⣿⣿⣿⣿⣿⠟  │ Desktop    Aqua                           │</text>
+<text x="24" y="388" fill="#d7e5e8" font-family="Menlo,Consolas,monospace" font-size="13" xml:space="preserve">   ⡕⡑⣑⣈⣻⢗⢟⢞⢝⣻⣿⣿⣿⣿⣿⣿⣿⠸⣿⠿⠃⣿⣿⣿⣿⣿⣿⡿⠁⣠  │ WM         WindowServer                   │</text>
+<text x="24" y="407" fill="#d7e5e8" font-family="Menlo,Consolas,monospace" font-size="13" xml:space="preserve">   ⡝⡵⡈⢟⢕⢕⢕⢕⣵⣿⣿⣿⣿⣿⣿⣿⣿⣿⣶⣶⣿⣿⣿⣿⣿⠿⠋⣀⣈⠙  │ Packages   312 Homebrew formulae          │</text>
+<text x="24" y="426" fill="#ffb13a" font-family="Menlo,Consolas,monospace" font-size="13" xml:space="preserve">   ⡝⡵⡕⡀⠑⠳⠿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠿⠛⢉⡠⡲⡫⡪⡪⡣  ╰───────────────────────────────────────────╯</text>
 </svg>
