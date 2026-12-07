@@ -201,7 +201,7 @@ Place the generated file in your shell's completion directory. The prepared Home
 
 ## Install with Homebrew
 
-The [AuraFetch tap](https://github.com/mutasim77/homebrew-aurafetch) provides a source-built formula pinned to the v0.2.0 release archive and its SHA-256:
+The [AuraFetch tap](https://github.com/mutasim77/homebrew-aurafetch) installs the matching Apple Silicon or Intel release binary. The formula pins both ZIP checksums and the source archive checksum:
 
 ```sh
 brew tap mutasim77/aurafetch
@@ -210,7 +210,7 @@ brew install mutasim77/aurafetch/aurafetch
 aurafetch
 ```
 
-On Homebrew versions without `brew trust`, skip that line. Trusting this single formula is narrower than trusting the whole tap. The source build requires Rust and may install or upgrade Homebrew build dependencies. For a lighter install, download the matching ZIP from [GitHub Releases](https://github.com/mutasim77/aurafetch/releases/tag/v0.2.0) and place `aurafetch` in your PATH.
+On Homebrew versions without `brew trust`, skip that line. Trusting this single formula is narrower than trusting the whole tap. Homebrew installs a release ZIP without building Rust dependencies. You can also download the matching ZIP from [GitHub Releases](https://github.com/mutasim77/aurafetch/releases/tag/v0.2.0) and place `aurafetch` in your PATH.
 
 To verify the tap locally after installation, run `brew test mutasim77/aurafetch/aurafetch`. The tap also runs audit, install, and test in [its own macOS CI](https://github.com/mutasim77/homebrew-aurafetch/actions).
 

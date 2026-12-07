@@ -2,20 +2,27 @@ class Aurafetch < Formula
   desc "Customizable macOS system information CLI"
   homepage "https://github.com/@REPO@"
   url "https://github.com/@REPO@/releases/download/v@VERSION@/aurafetch-v@VERSION@-source.tar.gz"
-  sha256 "@SHA256@"
+  sha256 "@SHA256_SOURCE@"
   license "MIT"
 
-  depends_on "rust" => :build
   depends_on :macos
 
-  deny_network_access!
+  resource "aurafetch-binary" do
+    on_arm do
+      url "https://github.com/@REPO@/releases/download/v@VERSION@/aurafetch-v@VERSION@-aarch64-apple-darwin.zip"
+      sha256 "@SHA256_ARM@"
+    end
 
-  def fetch
-    system "cargo", "fetch", *std_cargo_fetch_args
+    on_intel do
+      url "https://github.com/@REPO@/releases/download/v@VERSION@/aurafetch-v@VERSION@-x86_64-apple-darwin.zip"
+      sha256 "@SHA256_INTEL@"
+    end
   end
 
   def install
-    system "cargo", "install", *std_cargo_args
+    resource("aurafetch-binary").stage do
+      bin.install Dir["aurafetch-*/aurafetch"].fetch(0)
+    end
     generate_completions_from_executable(bin/"aurafetch", "--completions")
   end
 
